@@ -1,0 +1,7 @@
+{
+  "name": "lop-toan-gemini",
+  "private": true,
+  "type": "module",
+  "engines": {"node":"24.x"},
+  "dependencies":{"@google/genai":"3.9.0"}
+}
