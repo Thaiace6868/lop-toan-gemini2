@@ -50,9 +50,13 @@ export default async function handler(req,res){
   }catch{return fail(400,'INPUT_FORMAT')}
   if(!process.env.GEMINI_API_KEY)return fail(503,'GATEWAY_KEY')
   try{
-    const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY,httpOptions:{timeout:45000}})
+    const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY,httpOptions:{apiVersion:'v1beta',timeout:45000}})
+    const configuredModel=process.env.GEMINI_MODEL?.trim().replace(/^models\//,'')
+    const model=!configuredModel || configuredModel==='gemini-2.5-flash'
+      ? 'gemini-3.5-flash-lite'
+      : configuredModel
     const response=await ai.models.generateContent({
-      model:process.env.GEMINI_MODEL||'gemini-2.5-flash',
+      model,
       contents:[{role:'user',parts:contents}],
       config:{systemInstruction:instruction,responseMimeType:'application/json',responseJsonSchema:schema}
     })
